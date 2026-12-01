@@ -9,6 +9,14 @@ that is each release may contain incompatible API changes.
 
 Once the API has stabilized this project will adopt semantic versioning, the first release to do so will be `0.2.0`.
 
+## [0.1.12] - 2026-12-01
+
+### Changed
+
+- Updated to `vqm` `0.1.22`.
+- Updated to `signal-filters` `0.1.19`.
+- Updated to `pidsk-controller` `0.1.16`.
+
 ## [0.1.11] - 2026-11-21
 
 ### Changed

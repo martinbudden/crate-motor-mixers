@@ -37,6 +37,7 @@ impl<'d> MotorDriverDshotEsp32<'d> {
         _ = self;
         _ = frames;
         core::future::ready(()).await;
+        let _ = embassy_futures::yield_now;
     }
 }
 

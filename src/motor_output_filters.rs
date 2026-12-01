@@ -9,7 +9,7 @@ pub struct MotorOutputFilters(pub [SlewRateLimiterf32; MAX_SUPPORTED_MOTOR_COUNT
 
 impl MotorOutputFilters {
     #[must_use]
-    pub const fn new() -> Self {
+    pub fn new() -> Self {
         Self([SlewRateLimiterf32::new(); MAX_SUPPORTED_MOTOR_COUNT])
     }
 }

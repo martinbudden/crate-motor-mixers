@@ -58,7 +58,7 @@ pub struct MotorMixer {
 impl MotorMixer {
     /// Constructor.
     #[must_use]
-    pub const fn new(mixer_config: MixerConfig, _motor_config: MotorConfig, driver: MotorDriver) -> Self {
+    pub fn new(mixer_config: MixerConfig, _motor_config: MotorConfig, driver: MotorDriver) -> Self {
         let (mixer, motor_count, output_count) = match mixer_config.mixer_type {
             MixerType::FlyingWingSinglePropeller => {
                 (Mixer::Wing(MixerWing::new()), MixerWing::MOTOR_COUNT_U8, MixerWing::OUTPUT_COUNT_U8)

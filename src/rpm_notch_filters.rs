@@ -1,5 +1,5 @@
 use signal_filters::{BiquadFilterVector3f32, Pt1Filterf32};
-use vqm::Vector3f32;
+use vqm::Vector3;
 
 #[cfg(feature = "storage")]
 use sequential_storage::map::PostcardValue;
@@ -131,7 +131,7 @@ impl Default for RpmNotchFilterBankContext {
 }
 
 impl RpmNotchFilterBankContext {
-    pub const fn new() -> Self {
+    pub fn new() -> Self {
         Self {
             motor_rpm_filters: [Pt1Filterf32::new(); MAX_SUPPORTED_MOTOR_COUNT],
             notch_filters: [[BiquadFilterVector3f32::new(); RPM_FILTER_HARMONICS_COUNT]; MAX_SUPPORTED_MOTOR_COUNT],
@@ -246,9 +246,9 @@ impl RpmNotchFilterBank {
     #[inline]
     pub fn update_notch_filters_for_motor(
         ctx: &mut RpmNotchFilterBankContext,
-        input: Vector3f32,
+        input: Vector3<f32>,
         motor_index: usize,
-    ) -> Vector3f32 {
+    ) -> Vector3<f32> {
         let mut ret = ctx.notch_filters[motor_index][FUNDAMENTAL].update_notch_weighted(input);
 
         if ctx.weights[SECOND_HARMONIC] != 0.0 {
@@ -262,11 +262,11 @@ impl RpmNotchFilterBank {
 }
 
 pub trait RpmNotchFilters {
-    fn update_notch_filters_for_motor(&mut self, value: Vector3f32, motor_index: usize) -> Vector3f32;
+    fn update_notch_filters_for_motor(&mut self, value: Vector3<f32>, motor_index: usize) -> Vector3<f32>;
 }
 
 impl RpmNotchFilters for RpmNotchFilterBank {
-    fn update_notch_filters_for_motor(&mut self, gyro_rps: Vector3f32, motor_index: usize) -> Vector3f32 {
+    fn update_notch_filters_for_motor(&mut self, gyro_rps: Vector3<f32>, motor_index: usize) -> Vector3<f32> {
         RpmNotchFilterBank::update_notch_filters_for_motor(&mut self.ctx, gyro_rps, motor_index)
     }
 }
