@@ -7,6 +7,7 @@
     // "rust-analyzer.cargo.target": "thumbv8m.main-none-eabihf",
     "cSpell.words": [
         "AHRS",
+        "Armv",
         "arrayvec",
         "astextplain",
         "atail",
@@ -94,6 +95,7 @@
         "katex",
         "Kbps",
         "keccak",
+        "Kinetis",
         "konst",
         "lalrpop",
         "ledc",

@@ -1,13 +1,13 @@
+#[cfg(feature = "serde")]
+use ::serde::{Deserialize, Serialize};
+#[cfg(feature = "postcard")]
+use postcard::experimental::max_size::MaxSize;
 #[cfg(feature = "storage")]
 use sequential_storage::map::PostcardValue;
-#[cfg(feature = "serde")]
-use {
-    postcard::experimental::max_size::MaxSize,
-    serde::{Deserialize, Serialize},
-};
 
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
-#[cfg_attr(feature = "serde", derive(Serialize, Deserialize, MaxSize))]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+#[cfg_attr(feature = "postcard", derive(MaxSize))]
 #[repr(u8)]
 #[allow(missing_docs)]
 pub enum MixerType {
@@ -96,7 +96,8 @@ impl MixerType {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
-#[cfg_attr(feature = "serde", derive(Serialize, Deserialize, MaxSize))]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+#[cfg_attr(feature = "postcard", derive(MaxSize))]
 pub struct MixerConfig {
     /// constants compatible with Betaflight `mixerMode_e` enums.
     pub mixer_type: MixerType,
@@ -123,7 +124,8 @@ impl MixerConfig {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
-#[cfg_attr(feature = "serde", derive(Serialize, Deserialize, MaxSize))]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+#[cfg_attr(feature = "postcard", derive(MaxSize))]
 pub struct MotorConfig {
     /// percentage of the motor range added to the disarmed value to give the idle value.
     pub motor_idle: u16,
@@ -166,7 +168,9 @@ mod test_traits {
 
     fn is_full<T: Sized + Send + Sync + Unpin + Copy + Clone + Default + PartialEq>() {}
     #[cfg(feature = "serde")]
-    fn is_serde<T: Serialize + MaxSize + for<'a> Deserialize<'a>>() {}
+    fn is_serde<T: Serialize + for<'a> Deserialize<'a>>() {}
+    #[cfg(feature = "postcard")]
+    fn is_postcard<T: MaxSize>() {}
     #[cfg(feature = "storage")]
     fn is_storage<T: for<'a> PostcardValue<'a>>() {}
 
@@ -180,6 +184,12 @@ mod test_traits {
     fn serde_types() {
         is_serde::<MixerConfig>();
         is_serde::<MotorConfig>();
+    }
+    #[cfg(feature = "postcard")]
+    #[test]
+    fn postcard_types() {
+        is_postcard::<MixerConfig>();
+        is_postcard::<MotorConfig>();
     }
     #[cfg(feature = "storage")]
     #[test]

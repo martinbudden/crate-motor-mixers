@@ -1,17 +1,35 @@
-# Note the RP2350 uses thumbv8m and the RP2040 uses thumbv6m.
-# RP2350: thumbv8m.main-none-eabihf (Cortex-M33, ARMv8-M, Hard Float)
+# Note the RP2040 uses thumbv6m and the RP2350 uses thumbv8m.
 # RP2040: thumbv6m-none-eabi (Cortex-M0+, ARMv6-M, Soft Float)
+# RP2350: thumbv8m.main-none-eabihf (Cortex-M33, ARMv8-M, Hard Float)
 
-# Configuration for RP2040 (e.g., original Raspberry Pi Pico)
-[target.thumbv6m-none-eabi]
+# -----------------------------------------------------------------------------
+# Configuration for Cortex-M0plus
+# Devices like: RP2040
+# -----------------------------------------------------------------------------
+[target."thumbv6m-none-eabi"]
 runner = "probe-rs run --chip RP2040"
 rustflags = [
     "-C", "target-cpu=cortex-m0plus",
     "-C", "link-arg=-Tlink.x", # Ensures the cortex-m-rt linker script is used
 ]
 
-# Configuration for RP2350 (e.g., Raspberry Pi Pico 2 ARM Core)
-[target.thumbv8m.main-none-eabihf]
+# -----------------------------------------------------------------------------
+# Configuration for Cortex-M4F / Cortex-M7F (Single-Precision FPUs)
+# Devices like: STM32F4, STM32F7 (SP variants), NXP Kinetis K64
+# -----------------------------------------------------------------------------
+[target."thumbv7em-none-eabihf"]
+rustflags = [
+    "-C", "target-cpu=cortex-m4",
+    "-C", "llvm-args=--inline-threshold=250",
+    "-C", "link-arg=-Tlink.x",
+    "-C", "link-arg=-Tdefmt.x",
+]
+
+# -----------------------------------------------------------------------------
+# Configuration for Cortex-M33 (Modern Armv8-M with FPU)
+# Devices like: Nordic nRF5340, STM32U5, LPC55S69, RP2350
+# -----------------------------------------------------------------------------
+[target."thumbv8m.main-none-eabihf"]
 runner = "probe-rs run --chip RP2350"
 rustflags = [
     "-C", "target-cpu=cortex-m33",
@@ -19,7 +37,7 @@ rustflags = [
 ]
 
 # Configuration for ESP32 S3
-[target.xtensa-esp32s3-none-elf]
+[target."xtensa-esp32s3-none-elf"]
 runner = "espflash flash --monitor"
 
 # DO NOT set [build] here, since it interferes with xtask.
@@ -34,8 +52,9 @@ runner = "espflash flash --monitor"
 [alias]
 # Run using: 'cargo test-none'
 test-none = [ "test", "--no-default-features"]
-test-serde = "test --features serde"
-test-storage = "test --features storage"
+test-serde = [ "test", "--no-default-features", "--features", "serde"]
+test-postcard = [ "test", "--no-default-features", "--features", "postcard"]
+test-storage = [ "test", "--no-default-features", "--features", "storage"]
 test-8 = [ "test", "--no-default-features", "--features", "eight_motors"]
 
 test-rp235xa = [
@@ -49,6 +68,7 @@ test-rp235xa = [
 check-none = [ "check", "--no-default-features"]
 check-8 = [ "check", "--no-default-features", "--features", "eight_motors"]
 check-serde = [ "check", "--no-default-features", "--features", "serde"]
+check-postcard = [ "check", "--no-default-features", "--features", "postcard"]
 check-storage = [ "check", "--no-default-features", "--features", "storage"]
 
 check-rp2040 = [

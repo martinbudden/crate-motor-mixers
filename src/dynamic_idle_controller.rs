@@ -1,10 +1,9 @@
+#[cfg(feature = "serde")]
+use ::serde::{Deserialize, Serialize};
+#[cfg(feature = "postcard")]
+use postcard::experimental::max_size::MaxSize;
 #[cfg(feature = "storage")]
 use sequential_storage::map::PostcardValue;
-#[cfg(feature = "serde")]
-use {
-    postcard::experimental::max_size::MaxSize,
-    serde::{Deserialize, Serialize},
-};
 
 pub use pidsk_controller::{PidControllerf32, PidGainsf32};
 pub use signal_filters::{Pt1Filterf32, SignalFilter};
@@ -29,7 +28,8 @@ impl RpmHz for f32 {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
-#[cfg_attr(feature = "serde", derive(Serialize, Deserialize, MaxSize))]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+#[cfg_attr(feature = "postcard", derive(MaxSize))]
 #[allow(missing_docs)]
 pub struct DynamicIdleControllerConfig {
     pub dyn_idle_min_rpm_d100: u8, // multiply this by 100 to get the actual min RPM
@@ -164,7 +164,9 @@ mod test_traits {
     fn _is_normal<T: Sized + Send + Sync + Unpin>() {}
     fn is_full<T: Sized + Send + Sync + Unpin + Copy + Clone + Default + PartialEq>() {}
     #[cfg(feature = "serde")]
-    fn is_serde<T: Serialize + MaxSize + for<'a> Deserialize<'a>>() {}
+    fn is_serde<T: Serialize + for<'a> Deserialize<'a>>() {}
+    #[cfg(feature = "postcard")]
+    fn is_postcard<T: MaxSize>() {}
     #[cfg(feature = "storage")]
     fn is_storage<T: for<'a> PostcardValue<'a>>() {}
 
@@ -173,6 +175,8 @@ mod test_traits {
         is_full::<DynamicIdleControllerConfig>();
         #[cfg(feature = "serde")]
         is_serde::<DynamicIdleControllerConfig>();
+        #[cfg(feature = "postcard")]
+        is_postcard::<DynamicIdleControllerConfig>();
         #[cfg(feature = "storage")]
         is_storage::<DynamicIdleControllerConfig>();
         is_full::<DynamicIdleController>();

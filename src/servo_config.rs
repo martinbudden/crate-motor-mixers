@@ -1,13 +1,13 @@
+#[cfg(feature = "serde")]
+use ::serde::{Deserialize, Serialize};
+#[cfg(feature = "postcard")]
+use postcard::experimental::max_size::MaxSize;
 #[cfg(feature = "storage")]
 use sequential_storage::map::PostcardValue;
-#[cfg(feature = "serde")]
-use {
-    postcard::experimental::max_size::MaxSize,
-    serde::{Deserialize, Serialize},
-};
 
 #[derive(Clone, Copy, Debug, PartialEq)]
-#[cfg_attr(feature = "serde", derive(Serialize, Deserialize, MaxSize))]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+#[cfg_attr(feature = "postcard", derive(MaxSize))]
 pub struct ServoDeviceConfig {
     /// PWM values, in milliseconds, common range is 1000-2000 (1ms to 2ms).
     /// This is the value for servos when they should be in the middle. e.g. 1500.
@@ -33,7 +33,8 @@ impl ServoDeviceConfig {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
-#[cfg_attr(feature = "serde", derive(Serialize, Deserialize, MaxSize))]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+#[cfg_attr(feature = "postcard", derive(MaxSize))]
 pub struct ServoConfig {
     /// lowpass servo filter frequency selection; 1/1000ths of loop freq.
     pub servo_lowpass_freq: u16,
@@ -64,7 +65,9 @@ mod test_traits {
 
     fn is_full<T: Sized + Send + Sync + Unpin + Copy + Clone + Default + PartialEq>() {}
     #[cfg(feature = "serde")]
-    fn is_serde<T: Serialize + MaxSize + for<'a> Deserialize<'a>>() {}
+    fn is_serde<T: Serialize + for<'a> Deserialize<'a>>() {}
+    #[cfg(feature = "postcard")]
+    fn is_postcard<T: MaxSize>() {}
     #[cfg(feature = "storage")]
     fn is_storage<T: for<'a> PostcardValue<'a>>() {}
 
@@ -78,6 +81,12 @@ mod test_traits {
     fn serde_types() {
         is_serde::<ServoDeviceConfig>();
         is_serde::<ServoConfig>();
+    }
+    #[cfg(feature = "postcard")]
+    #[test]
+    fn postcard_types() {
+        is_postcard::<ServoDeviceConfig>();
+        is_postcard::<ServoConfig>();
     }
     #[cfg(feature = "storage")]
     #[test]

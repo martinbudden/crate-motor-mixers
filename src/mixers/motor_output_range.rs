@@ -1,14 +1,14 @@
+#[cfg(feature = "serde")]
+use ::serde::{Deserialize, Serialize};
+#[cfg(feature = "postcard")]
+use postcard::experimental::max_size::MaxSize;
 #[cfg(feature = "storage")]
 use sequential_storage::map::PostcardValue;
-#[cfg(feature = "serde")]
-use {
-    postcard::experimental::max_size::MaxSize,
-    serde::{Deserialize, Serialize},
-};
 
 // parameters to mix function
 #[derive(Clone, Copy, Debug, PartialEq)]
-#[cfg_attr(feature = "serde", derive(Serialize, Deserialize, MaxSize))]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+#[cfg_attr(feature = "postcard", derive(MaxSize))]
 #[allow(missing_docs)]
 pub struct MotorOutputRange {
     /// Minimum motor output, typically set to 5.5% to avoid ESC desynchronization,
@@ -88,7 +88,9 @@ mod test_traits {
 
     fn is_full<T: Sized + Send + Sync + Unpin + Copy + Clone + Default + PartialEq>() {}
     #[cfg(feature = "serde")]
-    fn is_serde<T: Serialize + MaxSize + for<'a> Deserialize<'a>>() {}
+    fn is_serde<T: Serialize + for<'a> Deserialize<'a>>() {}
+    #[cfg(feature = "postcard")]
+    fn is_postcard<T: MaxSize>() {}
     #[cfg(feature = "storage")]
     fn is_storage<T: for<'a> PostcardValue<'a>>() {}
 
@@ -101,6 +103,11 @@ mod test_traits {
     #[test]
     fn serde_types() {
         is_serde::<MotorOutputRange>();
+    }
+    #[cfg(feature = "postcard")]
+    #[test]
+    fn postcard_types() {
+        is_postcard::<MotorOutputRange>();
     }
     #[cfg(feature = "storage")]
     #[test]
