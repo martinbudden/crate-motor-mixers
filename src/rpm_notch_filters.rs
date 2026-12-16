@@ -5,7 +5,7 @@ use vqm::Vector3;
 use ::serde::{Deserialize, Serialize};
 #[cfg(feature = "postcard")]
 use postcard::experimental::max_size::MaxSize;
-#[cfg(feature = "storage")]
+#[cfg(feature = "sequential-storage")]
 use sequential_storage::map::PostcardValue;
 
 //use defmt::debug;
@@ -34,7 +34,7 @@ pub struct RpmNotchFilterBankConfig {
     pub motor_count: u8,
 }
 
-#[cfg(feature = "storage")]
+#[cfg(feature = "sequential-storage")]
 impl PostcardValue<'_> for RpmNotchFilterBankConfig {}
 
 impl Default for RpmNotchFilterBankConfig {
@@ -281,7 +281,7 @@ mod test_traits {
     fn is_serde<T: Serialize + for<'a> Deserialize<'a>>() {}
     #[cfg(feature = "postcard")]
     fn is_postcard<T: MaxSize>() {}
-    #[cfg(feature = "storage")]
+    #[cfg(feature = "sequential-storage")]
     fn is_storage<T: for<'a> PostcardValue<'a>>() {}
 
     #[test]
@@ -291,7 +291,7 @@ mod test_traits {
         is_serde::<RpmNotchFilterBankConfig>();
         #[cfg(feature = "postcard")]
         is_postcard::<RpmNotchFilterBankConfig>();
-        #[cfg(feature = "storage")]
+        #[cfg(feature = "sequential-storage")]
         is_storage::<RpmNotchFilterBankConfig>();
         is_full::<RpmNotchFilterFrequencies>();
         is_full::<RpmNotchFilterBankContext>();

@@ -58,7 +58,7 @@ std = ["embassy-time/std", "vqm/std", "signal-filters/std"]
 libm = ["vqm/libm", "signal-filters/libm"]
 serde = ["dep:serde", "postcard"]
 postcard = ["dep:postcard", "serde"]
-storage = ["dep:sequential-storage", "serde"]
+sequential-storage = ["dep:sequential-storage", "serde", "postcard"]
 align = ["vqm/align"]
 simd = ["vqm/simd"]
 

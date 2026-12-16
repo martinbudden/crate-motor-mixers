@@ -17,7 +17,8 @@ Once the API has stabilized this project will adopt semantic versioning, the fir
 
 ### Changed
 
-- moved `MaxSize` trait out of `storage` feature into `postcard` feature.
+- Moved `MaxSize` trait out of `storage` feature into `postcard` feature.
+- Renamed `storage` feature to `sequential-storage`.
 
 ## [0.1.12] - 2026-12-01
 

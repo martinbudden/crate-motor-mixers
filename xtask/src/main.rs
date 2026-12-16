@@ -45,9 +45,9 @@ fn run_ci_pipeline() {
         ("fmt", &["--check"]),
         ("clippy", &["--all-targets", "--", "-D", "warnings"]),
         ("check", &[]),
-        ("check", &["--no-default-features", "--features", "serde, storage, eight_motors"]),
+        ("check", &["--no-default-features", "--features", "libm, serde, sequential-storage, eight_motors"]),
         ("test", &[]),
-        ("test", &["--no-default-features", "--features", "serde, storage, eight_motors"]),
+        ("test", &["--no-default-features", "--features", "libm, serde, sequential-storage, eight_motors"]),
         ("doc", &["--no-deps"]),
         ("publish", &["--dry-run"]),
     ];
@@ -61,7 +61,7 @@ fn run_ci_pipeline() {
 }
 
 fn run_msrv_check() {
-    println!("🚀 Running: cargo +1.89.0 check --lib --features serde, storage, eight_motors");
+    println!("🚀 Running: cargo +1.89.0 check --lib --features libm, serde, sequential-storage, eight_motors");
 
     // We invoke cargo, passing the toolchain string as the very first argument
     let status = Command::new("cargo")
@@ -69,7 +69,7 @@ fn run_msrv_check() {
         .arg("check")
         .arg("--lib")
         .arg("--features")
-        .arg("serde, storage, eight_motors")
+        .arg("libm, serde, sequential-storage, eight_motors")
         .status();
 
     check_status(status, "check-msrv");

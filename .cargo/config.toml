@@ -54,7 +54,7 @@ runner = "espflash flash --monitor"
 test-none = [ "test", "--no-default-features"]
 test-serde = [ "test", "--no-default-features", "--features", "serde"]
 test-postcard = [ "test", "--no-default-features", "--features", "postcard"]
-test-storage = [ "test", "--no-default-features", "--features", "storage"]
+test-storage = [ "test", "--no-default-features", "--features", "sequential-storage"]
 test-8 = [ "test", "--no-default-features", "--features", "eight_motors"]
 
 test-rp235xa = [
@@ -69,7 +69,7 @@ check-none = [ "check", "--no-default-features"]
 check-8 = [ "check", "--no-default-features", "--features", "eight_motors"]
 check-serde = [ "check", "--no-default-features", "--features", "serde"]
 check-postcard = [ "check", "--no-default-features", "--features", "postcard"]
-check-storage = [ "check", "--no-default-features", "--features", "storage"]
+check-storage = [ "check", "--no-default-features", "--features", "sequential-storage"]
 
 check-rp2040 = [
     "check",

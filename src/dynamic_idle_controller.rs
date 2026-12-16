@@ -2,7 +2,7 @@
 use ::serde::{Deserialize, Serialize};
 #[cfg(feature = "postcard")]
 use postcard::experimental::max_size::MaxSize;
-#[cfg(feature = "storage")]
+#[cfg(feature = "sequential-storage")]
 use sequential_storage::map::PostcardValue;
 
 pub use pidsk_controller::{PidControllerf32, PidGainsf32};
@@ -39,7 +39,7 @@ pub struct DynamicIdleControllerConfig {
     pub dyn_idle_max_increase: u8,
 }
 
-#[cfg(feature = "storage")]
+#[cfg(feature = "sequential-storage")]
 impl PostcardValue<'_> for DynamicIdleControllerConfig {}
 
 impl Default for DynamicIdleControllerConfig {
@@ -167,7 +167,7 @@ mod test_traits {
     fn is_serde<T: Serialize + for<'a> Deserialize<'a>>() {}
     #[cfg(feature = "postcard")]
     fn is_postcard<T: MaxSize>() {}
-    #[cfg(feature = "storage")]
+    #[cfg(feature = "sequential-storage")]
     fn is_storage<T: for<'a> PostcardValue<'a>>() {}
 
     #[test]
@@ -177,7 +177,7 @@ mod test_traits {
         is_serde::<DynamicIdleControllerConfig>();
         #[cfg(feature = "postcard")]
         is_postcard::<DynamicIdleControllerConfig>();
-        #[cfg(feature = "storage")]
+        #[cfg(feature = "sequential-storage")]
         is_storage::<DynamicIdleControllerConfig>();
         is_full::<DynamicIdleController>();
     }
